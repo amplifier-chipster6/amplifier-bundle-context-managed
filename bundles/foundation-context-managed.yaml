@@ -1,0 +1,34 @@
+# Reusable app overlay: Foundation with managed context and transcript retrieval.
+bundle:
+  name: context-managed-foundation
+  version: 0.1.0
+  description: Foundation app overlay using context-managed and tool-transcript.
+
+includes:
+  - bundle: foundation
+
+session:
+  context:
+    module: context-managed
+    source: git+https://github.com/microsoft/amplifier-bundle-context-managed@main#subdirectory=modules/context-managed
+    config:
+      max_tokens: 200000
+      verbatim_window_tokens: 40000
+      summarize_trigger: 0.60
+      pressure_warning: 0.70
+      emergency_fallback: 0.92
+      max_summary_tiers: 3
+      summary_target_tokens: 1500
+      summarization_retries_before_fallback: 3
+      emergency_target_usage: 0.50
+      large_result_threshold: 50000
+
+tools:
+  - module: tool-transcript
+    source: git+https://github.com/microsoft/amplifier-bundle-context-managed@main#subdirectory=modules/tool-transcript
+    config:
+      rate_limit_per_turn: 3
+
+context:
+  include:
+    - context-managed-foundation:context/summary-instructions.md

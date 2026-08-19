@@ -49,6 +49,17 @@ The `context-managed` module registers itself as the session context provider. T
 
 See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for all configuration parameters.
 
+## Foundation app overlay
+
+For applications that already use the Foundation bundle, compose the reusable overlay at `bundles/foundation-context-managed.yaml`:
+
+```yaml
+includes:
+  - bundle: context-managed-foundation:bundles/foundation-context-managed
+```
+
+The overlay inherits Foundation, replaces its session context module with `context-managed`, adds `tool-transcript`, and includes the managed-context summary guidance. It is intended to be loaded as an application bundle overlay; the root bundle remains the full standalone context-managed distribution.
+
 ## Development
 
 Install dependencies (per module):
