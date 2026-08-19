@@ -2,6 +2,7 @@
 bundle:
   name: context-managed-foundation
   version: 0.1.0
+  namespace_root: ..
   description: Foundation app overlay using context-managed and tool-transcript.
 
 includes:
